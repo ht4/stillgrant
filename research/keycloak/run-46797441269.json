@@ -1,0 +1,98 @@
+{
+  "after": {
+    "observed": {
+      "active": {
+        "enabled": true,
+        "sessions": 1
+      },
+      "departed": {
+        "enabled": false,
+        "sessions": 0
+      }
+    },
+    "report": {
+      "counts": {
+        "FAIL": 0,
+        "PASS": 2,
+        "UNKNOWN": 0
+      },
+      "coverage_note": "Selected checks only; no full STRIDE or compliance assertion.",
+      "evaluated_at": "2026-12-02T02:46:02.936803+00:00",
+      "findings": [
+        {
+          "category": "offboarding",
+          "control": "O3.3",
+          "resource": "identity",
+          "status": "PASS",
+          "subject": "subject-01"
+        },
+        {
+          "category": "identity",
+          "control": "O3.3",
+          "resource": "identity",
+          "status": "PASS",
+          "subject": "subject-02"
+        }
+      ],
+      "mode": "live",
+      "redacted": true,
+      "schema": 1,
+      "scope": {
+        "endpoint_checks": 0,
+        "people": 2,
+        "repositories": 0
+      }
+    }
+  },
+  "before": {
+    "observed": {
+      "active": {
+        "enabled": true,
+        "sessions": 1
+      },
+      "departed": {
+        "enabled": true,
+        "sessions": 1
+      }
+    },
+    "report": {
+      "counts": {
+        "FAIL": 1,
+        "PASS": 1,
+        "UNKNOWN": 0
+      },
+      "coverage_note": "Selected checks only; no full STRIDE or compliance assertion.",
+      "evaluated_at": "2026-12-02T02:46:02.752325+00:00",
+      "findings": [
+        {
+          "category": "offboarding",
+          "control": "O3.3",
+          "resource": "identity",
+          "status": "FAIL",
+          "subject": "subject-01"
+        },
+        {
+          "category": "identity",
+          "control": "O3.3",
+          "resource": "identity",
+          "status": "PASS",
+          "subject": "subject-02"
+        }
+      ],
+      "mode": "live",
+      "redacted": true,
+      "schema": 1,
+      "scope": {
+        "endpoint_checks": 0,
+        "people": 2,
+        "repositories": 0
+      }
+    }
+  },
+  "environment": "ephemeral Keycloak CI lab",
+  "image": "quay.io/keycloak/keycloak:26.8.2",
+  "limitations": "Controlled lab accounts; no GitHub grants, offline tokens, client-side JWT validity, or device retirement assessed.",
+  "mode": "live",
+  "resolved_findings": 1,
+  "scope": "account enablement and observed online sessions only"
+}
