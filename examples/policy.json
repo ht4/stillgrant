@@ -1,0 +1,8 @@
+{
+  "repositories": ["example-lab/private-alpha", "example-lab/private-beta"],
+  "people": [
+    {"id":"engineer-a", "github":"example-a", "keycloak_id":"lab-a", "state":"departed", "allowed":{}},
+    {"id":"engineer-b", "github":"example-b", "keycloak_id":"lab-b", "state":"active", "allowed":{"example-lab/private-alpha":"write"}}
+  ],
+  "endpoint_id":"lab-mac", "max_age_hours":24
+}

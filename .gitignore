@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+.env
+private/
+node_modules/
+*.egg-info/
+.coverage
+web/assets/vendor/

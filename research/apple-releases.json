@@ -1,0 +1,10 @@
+{
+  "kind": "historical public reference, manually transcribed from Apple security releases",
+  "source": "https://support.apple.com/en-us/100100",
+  "limitations": "Selected historical entries only. Not a current feed and never used as a live patch target.",
+  "releases": [
+    {"version": "14.8", "date": "2025-09-15", "branch": "Sonoma"},
+    {"version": "15.7.2", "date": "2025-11-03", "branch": "Sequoia"},
+    {"version": "15.7.3", "date": "2025-12-12", "branch": "Sequoia"}
+  ]
+}

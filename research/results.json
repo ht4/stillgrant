@@ -1,0 +1,206 @@
+{
+  "cases": 24,
+  "false_positives": 0,
+  "matches": 24,
+  "method": "labeled controlled matrix, not empirical field accuracy",
+  "mode": "synthetic",
+  "negative_total": 1,
+  "residual_detected": 5,
+  "residual_total": 5,
+  "rows": [
+    {
+      "actual": "PASS",
+      "expected": "PASS",
+      "health": "ok",
+      "match": true,
+      "role": null,
+      "stale": false
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "health": "ok",
+      "match": true,
+      "role": null,
+      "stale": true
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "health": "unknown",
+      "match": true,
+      "role": null,
+      "stale": false
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "health": "unknown",
+      "match": true,
+      "role": null,
+      "stale": true
+    },
+    {
+      "actual": "FAIL",
+      "expected": "FAIL",
+      "health": "ok",
+      "match": true,
+      "role": "read",
+      "stale": false
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "health": "ok",
+      "match": true,
+      "role": "read",
+      "stale": true
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "health": "unknown",
+      "match": true,
+      "role": "read",
+      "stale": false
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "health": "unknown",
+      "match": true,
+      "role": "read",
+      "stale": true
+    },
+    {
+      "actual": "FAIL",
+      "expected": "FAIL",
+      "health": "ok",
+      "match": true,
+      "role": "triage",
+      "stale": false
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "health": "ok",
+      "match": true,
+      "role": "triage",
+      "stale": true
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "health": "unknown",
+      "match": true,
+      "role": "triage",
+      "stale": false
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "health": "unknown",
+      "match": true,
+      "role": "triage",
+      "stale": true
+    },
+    {
+      "actual": "FAIL",
+      "expected": "FAIL",
+      "health": "ok",
+      "match": true,
+      "role": "write",
+      "stale": false
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "health": "ok",
+      "match": true,
+      "role": "write",
+      "stale": true
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "health": "unknown",
+      "match": true,
+      "role": "write",
+      "stale": false
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "health": "unknown",
+      "match": true,
+      "role": "write",
+      "stale": true
+    },
+    {
+      "actual": "FAIL",
+      "expected": "FAIL",
+      "health": "ok",
+      "match": true,
+      "role": "maintain",
+      "stale": false
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "health": "ok",
+      "match": true,
+      "role": "maintain",
+      "stale": true
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "health": "unknown",
+      "match": true,
+      "role": "maintain",
+      "stale": false
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "health": "unknown",
+      "match": true,
+      "role": "maintain",
+      "stale": true
+    },
+    {
+      "actual": "FAIL",
+      "expected": "FAIL",
+      "health": "ok",
+      "match": true,
+      "role": "admin",
+      "stale": false
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "health": "ok",
+      "match": true,
+      "role": "admin",
+      "stale": true
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "health": "unknown",
+      "match": true,
+      "role": "admin",
+      "stale": false
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "health": "unknown",
+      "match": true,
+      "role": "admin",
+      "stale": true
+    }
+  ],
+  "unknown_preserved": 18,
+  "unknown_total": 18
+}
