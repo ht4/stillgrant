@@ -43,6 +43,14 @@ def expect(condition, message):
         raise RuntimeError(message)
 
 
+def configure_reader_scope(prefix, admin, reader_id):
+    # Keycloak 26.8.2 requires an Admin API audience on custom clients.
+    scopes = api(prefix + '/client-scopes', token=admin)
+    matches = [scope['id'] for scope in scopes if scope.get('name') == 'kc-admin-api']
+    expect(len(matches) == 1, 'Expected exactly one built-in kc-admin-api scope')
+    api(prefix + f'/clients/{reader_id}/default-client-scopes/{matches[0]}', 'PUT', admin)
+
+
 def run():
     admin_password = secrets.token_urlsafe(32)
     name = 'stillgrant-lab-' + secrets.token_hex(6)
@@ -67,6 +75,7 @@ def run():
             return api(prefix + '/clients?clientId=' + quote(client), token=admin)[0]['id']
         management = client_id('realm-management')
         reader_id = client_id('lab-reader')
+        configure_reader_scope(prefix, admin, reader_id)
         service_user = api(prefix + f'/clients/{reader_id}/service-account-user', token=admin)['id']
         view_role = api(prefix + f'/clients/{management}/roles/view-users', token=admin)
         api(prefix + f'/users/{service_user}/role-mappings/clients/{management}', 'POST', admin, [view_role])
@@ -82,7 +91,9 @@ def run():
         def capture(stage):
             reader = token(REALM, {'grant_type': 'client_credentials', 'client_id': 'lab-reader', 'client_secret': reader_secret})
             observations = {p['keycloak_id']: keycloak_user(BASE, REALM, p['keycloak_id'], reader) for p in people}
-            expect(all(o['status'] == 'ok' for o in observations.values()), 'Read-only identity collection failed')
+            failures = [f"{p['state']}: {observations[p['keycloak_id']]['reason']}"
+                        for p in people if observations[p['keycloak_id']]['status'] != 'ok']
+            expect(not failures, 'Read-only identity collection failed: ' + '; '.join(failures))
             snap = {'mode': 'live', 'github': {}, 'keycloak': observations, 'endpoint': None, 'evaluated_at': now()}
             folder = OUT/stage
             bundle(folder, policy, snap)

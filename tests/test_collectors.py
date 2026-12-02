@@ -38,3 +38,15 @@ def test_macos_parsing():
 
 def test_sofa_error():
     assert sofa(lambda url:({},{}))['status']=='unknown'
+
+
+@pytest.mark.parametrize('phase,code',[('account',401),('sessions',403)])
+def test_keycloak_failure_diagnostics(phase,code):
+    def fetch(url,token):
+        if phase=='account' or url.endswith('/sessions'):
+            raise HTTPError(url,code,'sensitive response',{},None)
+        return {'id':'abc','enabled':True},{}
+    result=keycloak_user('http://127.0.0.1:8080','lab','abc','secret-token',fetch)
+    assert result['status']=='unknown'
+    assert result['data'] is None
+    assert result['reason']==f'Keycloak {phase}: HTTP {code}'

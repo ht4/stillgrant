@@ -54,19 +54,22 @@ def github_repo(repo,token,fetch=get):
 
 def keycloak_user(base,realm,user,token,fetch=get):
     if not token: return observation(error='KEYCLOAK_TOKEN not configured')
+    phase='configuration'
     try:
         u=urlparse(base)
         if u.username or u.password or u.query or u.fragment or not u.hostname or not (u.scheme=='https' or (u.scheme=='http' and u.hostname in ('localhost','127.0.0.1','::1'))):
             return observation(error='Keycloak requires HTTPS or explicit loopback HTTP')
         url=base.rstrip('/')+'/admin/realms/'+quote(realm,safe='')+'/users/'+quote(user,safe='')
+        phase='account'
         account,_=fetch(url,token)
         if account.get('id')!=user or type(account.get('enabled')) is not bool: raise ValueError('Invalid identity response')
+        phase='sessions'
         sessions,_=fetch(url+'/sessions',token)
         if not isinstance(sessions,list) or any(not isinstance(s,dict) or not isinstance(s.get('id'),str) for s in sessions): raise ValueError('Invalid session response')
         return observation({'enabled':account['enabled'],'sessions':len(sessions)})
     except (HTTPError,URLError,TimeoutError,OSError,ValueError,KeyError,TypeError,AttributeError) as exc:
         # 404 is deliberately unknown, not a proof of deletion or revoked tokens.
-        return observation(error=safe_error(exc))
+        return observation(error=f'Keycloak {phase}: {safe_error(exc)}')
 
 
 def version(value):
