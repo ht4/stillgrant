@@ -4,7 +4,7 @@ from pathlib import Path
 from . import __version__
 from .core import validate_policy,compare,require,stamp
 from .collectors import collect
-from .evidence import load,write,bundle,verify,public_report
+from .evidence import load,write,bundle,verify,public_report,runner_details
 from .demo import run_demo,benchmark
 
 
@@ -37,7 +37,10 @@ def main(argv=None):
             result=compare(old,new)
             if a.out: write(a.out,result)
         elif a.cmd=='publish':
-            report,_=verify(a.bundle); result=public_report(report); write(a.out,result); result={'published':a.out,'mode':report['mode'],'counts':report['counts']}
+            report,_=verify(a.bundle); result=public_report(report)
+            if report['mode']=='runner':
+                result.update(runner_details(report,load(Path(a.bundle)/'snapshot.json')))
+            write(a.out,result); result={'published':a.out,'mode':report['mode'],'counts':report['counts']}
         else:
             result=benchmark(); write(a.out,result); result={k:v for k,v in result.items() if k!='rows'}
         print(json.dumps(result,indent=2)); return 0

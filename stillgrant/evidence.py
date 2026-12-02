@@ -1,7 +1,7 @@
 """Private immutable-by-convention bundles and explicitly redacted public reports."""
-import hashlib,json
+import hashlib,json,re
 from pathlib import Path
-from .core import evaluate,require
+from .core import evaluate,require,stamp
 
 
 def encode(value):
@@ -50,3 +50,34 @@ def public_report(report):
         resource=f['resource']; fixed=resource in ('identity','device-retirement','gatekeeper','sip','filevault','firewall','patch')
         findings.append({'control':f['control'],'subject':alias(subjects,f['subject'],'subject'),'resource':resource if fixed else alias(resources,resource,'repository'),'status':f['status'],'category':f['category']})
     return {k:report[k] for k in ('schema','mode','evaluated_at','counts','scope','coverage_note')}|{'findings':findings,'redacted':True}
+
+
+def runner_details(report, snapshot):
+    """Export only fixed, non-identifying runner diagnostics from verified evidence."""
+    if report['mode'] != 'runner':
+        return {}
+    details = {}
+    for finding in report['findings']:
+        name = finding['resource']
+        if finding['category'] != 'endpoint' or finding['status'] == 'UNKNOWN':
+            continue
+        observed = finding.get('observed')
+        if name in ('gatekeeper', 'sip', 'filevault', 'firewall'):
+            if observed in ('enabled', 'disabled'):
+                details[name] = observed
+        elif name == 'patch' and isinstance(observed, dict):
+            versions = {key: observed.get(key) for key in ('installed', 'latest')}
+            if all(isinstance(v, str) and re.fullmatch(r'\d{1,3}(\.\d{1,3}){0,2}', v) for v in versions.values()):
+                details['patch'] = versions
+    source = snapshot.get('sofa', {})
+    provenance = {'status': 'unavailable'}
+    from .collectors import SOFA
+    if source.get('status') == 'ok' and source.get('url') == SOFA:
+        sha = source.get('canonical_sha256')
+        try:
+            canonical = json.dumps(source['data'], sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
+            if isinstance(sha, str) and re.fullmatch(r'[0-9a-f]{64}', sha) and digest(canonical) == sha:
+                provenance = {'status': 'retrieved', 'url': SOFA, 'retrieved_at': stamp(source['retrieved_at']).isoformat(), 'canonical_sha256': sha}
+        except (KeyError, ValueError, TypeError, AttributeError):
+            pass
+    return {'runner_details': {'environment': 'ephemeral macOS CI runner', 'observed': details, 'sofa': provenance, 'limitations': 'Selected policy checks only; not a corporate endpoint, MDM, EDR or disk-encryption assessment.'}}

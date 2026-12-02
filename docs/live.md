@@ -10,7 +10,7 @@
 
 ## macOS without hardware
 
-Push repository to GitHub. In Actions, select macOS posture → Run workflow. Download the `runner-report` artifact. The workflow collects only the ephemeral runner and public SOFA feed; no employee accounts or secrets are used. An unavailable feed or unsupported command remains UNKNOWN. This is genuine lab telemetry when the workflow executes, not proof of corporate MDM, EDR or disk encryption coverage.
+Push repository to GitHub. In Actions, select macOS posture → Run workflow. Download the `runner-report` artifact. The workflow uses an endpoint-only policy (`examples/runner-policy.json`), collects only the ephemeral runner and public SOFA feed, and excludes identity checks from the denominator. No employee accounts or secrets are used. The public report includes allowlisted setting states, same-major patch versions when recognized, and feed retrieval metadata and canonical SHA-256 when available. It excludes raw command output and host identifiers. An unavailable feed or unsupported command remains UNKNOWN. This is genuine lab telemetry when the workflow executes, not proof of corporate MDM, EDR or disk encryption coverage.
 
 ## GitHub Pages
 

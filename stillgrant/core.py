@@ -23,10 +23,11 @@ def validate_policy(policy):
     require(isinstance(policy, dict), 'Policy must be an object')
     repos = policy['repositories']
     people = policy['people']
-    require(isinstance(repos, list) and len(repos) > 0, 'Select private repositories')
+    require(isinstance(repos, list), 'Repositories must be a list')
     require(all(isinstance(r, str) and re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', r) and not any(x in ('.','..') for x in r.split('/')) for r in repos), 'Invalid repository')
     require(len(set(r.lower() for r in repos)) == len(repos), 'Duplicate repository')
-    require(isinstance(people, list) and people, 'Select people')
+    require(isinstance(people, list), 'People must be a list')
+    require(bool(repos) == bool(people), 'Select both repositories and people, or neither for endpoint-only scope')
     for p in people:
         require(isinstance(p, dict) and all(isinstance(p.get(k), str) and p[k] for k in ('id','github','keycloak_id','state')), 'Invalid identity mapping')
         require(p['state'] in ('active','departed'), 'Invalid lifecycle state')
