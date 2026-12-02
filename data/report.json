@@ -1,0 +1,103 @@
+{
+  "counts": {
+    "FAIL": 4,
+    "PASS": 7,
+    "UNKNOWN": 1
+  },
+  "coverage_note": "Selected checks only; no full STRIDE or compliance assertion.",
+  "evaluated_at": "2026-12-02T00:18:58.407102+00:00",
+  "findings": [
+    {
+      "category": "offboarding",
+      "control": "O3.3",
+      "resource": "repository-01",
+      "status": "FAIL",
+      "subject": "subject-01"
+    },
+    {
+      "category": "offboarding",
+      "control": "O3.3",
+      "resource": "repository-02",
+      "status": "PASS",
+      "subject": "subject-01"
+    },
+    {
+      "category": "offboarding",
+      "control": "O3.3",
+      "resource": "identity",
+      "status": "FAIL",
+      "subject": "subject-01"
+    },
+    {
+      "category": "offboarding",
+      "control": "O1.4",
+      "resource": "device-retirement",
+      "status": "UNKNOWN",
+      "subject": "subject-01"
+    },
+    {
+      "category": "identity",
+      "control": "O3.4",
+      "resource": "repository-01",
+      "status": "FAIL",
+      "subject": "subject-02"
+    },
+    {
+      "category": "identity",
+      "control": "O3.4",
+      "resource": "repository-02",
+      "status": "PASS",
+      "subject": "subject-02"
+    },
+    {
+      "category": "identity",
+      "control": "O3.3",
+      "resource": "identity",
+      "status": "PASS",
+      "subject": "subject-02"
+    },
+    {
+      "category": "endpoint",
+      "control": "O1.3",
+      "resource": "gatekeeper",
+      "status": "PASS",
+      "subject": "subject-03"
+    },
+    {
+      "category": "endpoint",
+      "control": "O1.3",
+      "resource": "sip",
+      "status": "PASS",
+      "subject": "subject-03"
+    },
+    {
+      "category": "endpoint",
+      "control": "O1.3",
+      "resource": "filevault",
+      "status": "PASS",
+      "subject": "subject-03"
+    },
+    {
+      "category": "endpoint",
+      "control": "O1.3",
+      "resource": "firewall",
+      "status": "FAIL",
+      "subject": "subject-03"
+    },
+    {
+      "category": "endpoint",
+      "control": "O1.3",
+      "resource": "patch",
+      "status": "PASS",
+      "subject": "subject-03"
+    }
+  ],
+  "mode": "synthetic",
+  "redacted": true,
+  "schema": 1,
+  "scope": {
+    "endpoint_checks": 5,
+    "people": 2,
+    "repositories": 2
+  }
+}
