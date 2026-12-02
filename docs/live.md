@@ -15,3 +15,7 @@ Push repository to GitHub. In Actions, select macOS posture → Run workflow. Do
 ## GitHub Pages
 
 From a clean committed main branch, publish only the `web/` directory using `git subtree push --prefix web origin gh-pages`. In repository Settings → Pages, select Deploy from a branch → gh-pages / root. If the branch already exists, update it via your normal reviewed deployment process. Do not deploy private evidence. For local viewing use the HTTP server command in README; opening index.html directly is not supported.
+
+## Disposable Keycloak identity lab (no local Docker required)
+
+Run **Keycloak identity verification** in GitHub Actions. The workflow starts a versioned Keycloak development container bound to runner loopback, creates two fictional accounts and real online sessions, and uses a separate `view-users` service account for collection. An administrative lab script disables the departed user and logs out sessions; Stillgrant remains read-only. The active user serves as a negative control. The workflow fails unless the expected states are observed before and after. It uploads only a redacted report and removes the container. Password grants are used only to generate lab sessions, not as a recommended production authentication flow. The identity-only policy excludes repository permissions, endpoints and device retirement. Online session removal does not prove revocation of every previously issued token. This experiment needs no repository secrets or real employee data. The Keycloak image is version-tagged, not digest-pinned.

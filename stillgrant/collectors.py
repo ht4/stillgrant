@@ -132,7 +132,12 @@ def sofa(fetch=get):
 
 
 def collect(policy,runner=False):
-    feed=sofa(); endpoint=macos(feed['data'])
+    if policy.get('identity_only', False):
+        if runner: raise ValueError('Identity-only policy cannot use --runner')
+        feed = {'status': 'not_in_scope'}
+        endpoint = None
+    else:
+        feed=sofa(); endpoint=macos(feed['data'])
     gh={}; kc={}
     if not runner:
         gh={r:github_repo(r,os.getenv('GITHUB_TOKEN')) for r in policy['repositories']}

@@ -27,7 +27,12 @@ def validate_policy(policy):
     require(all(isinstance(r, str) and re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', r) and not any(x in ('.','..') for x in r.split('/')) for r in repos), 'Invalid repository')
     require(len(set(r.lower() for r in repos)) == len(repos), 'Duplicate repository')
     require(isinstance(people, list), 'People must be a list')
-    require(bool(repos) == bool(people), 'Select both repositories and people, or neither for endpoint-only scope')
+    identity_only = policy.get('identity_only', False)
+    require(type(identity_only) is bool, 'identity_only must be boolean')
+    if identity_only:
+        require(bool(people) and not repos, 'Identity-only scope requires people and no repositories')
+    else:
+        require(bool(repos) == bool(people), 'Select both repositories and people, or neither for endpoint-only scope')
     for p in people:
         require(isinstance(p, dict) and all(isinstance(p.get(k), str) and p[k] for k in ('id','github','keycloak_id','state')), 'Invalid identity mapping')
         require(p['state'] in ('active','departed'), 'Invalid lifecycle state')
@@ -86,17 +91,18 @@ def evaluate(policy, snapshot):
         else:
             bad=(data['enabled'] or data['sessions']>0) if departed else not data['enabled']
             emit('O3.3',pid,'identity','FAIL' if bad else 'PASS','Account or online session state conflicts with lifecycle' if bad else 'Account and observed online sessions match lifecycle',{'enabled':data['enabled'],'sessions':data['sessions']})
-        if departed:
+        if departed and not policy.get('identity_only', False):
             emit('O1.4',pid,'device-retirement','UNKNOWN','Device audit and remote wipe not verified by this tool')
     data,err=usable(snapshot.get('endpoint'),asof,age)
-    for check,label in CHECKS.items():
+    endpoint_checks = {} if policy.get('identity_only', False) else CHECKS
+    for check,label in endpoint_checks.items():
         value=data.get(check) if isinstance(data,dict) else None
         status=value.get('status') if isinstance(value,dict) else None
         if err or status not in ('PASS','FAIL','UNKNOWN'):
             emit('O1.3',policy.get('endpoint_id','lab-mac'),check,'UNKNOWN',err or 'No valid check result'); continue
         emit('O1.3',policy.get('endpoint_id','lab-mac'),check,status,value.get('reason',label),value.get('observed'))
     counts={s:sum(f['status']==s for f in findings) for s in ('PASS','FAIL','UNKNOWN')}
-    return {'schema':1,'mode':snapshot['mode'],'evaluated_at':asof,'counts':counts,'findings':findings,'scope':{'people':len(policy['people']),'repositories':len(policy['repositories']),'endpoint_checks':len(CHECKS)},'coverage_note':'Selected checks only; no full STRIDE or compliance assertion.'}
+    return {'schema':1,'mode':snapshot['mode'],'evaluated_at':asof,'counts':counts,'findings':findings,'scope':{'people':len(policy['people']),'repositories':len(policy['repositories']),'endpoint_checks':len(endpoint_checks)},'coverage_note':'Selected checks only; no full STRIDE or compliance assertion.'}
 
 
 def compare(before, after):
