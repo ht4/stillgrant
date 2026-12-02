@@ -17,6 +17,7 @@ with sync_playwright() as p:
     page.set_content(html)
     page.add_style_tag(content=(root/'assets/app.css').read_text())
     page.evaluate('(data)=>{window.fetch=()=>Promise.resolve({ok:true,json:()=>Promise.resolve(data)});}',json.loads((root/'data/report.json').read_text()))
+    page.locator('#dataset').select_option('synthetic')
     page.add_script_tag(content=(root/'assets/app.js').read_text())
     expect(page.locator('#rows tr')).to_have_count(12)
     if os.getenv('SCREENSHOT'): page.screenshot(path=os.environ['SCREENSHOT'],full_page=True)

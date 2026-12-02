@@ -19,9 +19,19 @@ python -m stillgrant publish private/demo/before --out web/data/report.json --pu
 python -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
-Open http://127.0.0.1:8000. The bundled demo is explicitly synthetic; it exercises the same engine as live collections. Never publish production evidence. The public export removes subject and resource identifiers and omits raw evidence; use only authorized lab data even then.
+Open http://127.0.0.1:8000. Select **Synthetic scenario** in the verification run selector for the generated demo; it exercises the same engine as live collections. The default view is the published macOS report. Never publish production evidence. The public export removes subject and resource identifiers and omits raw evidence; use only authorized lab data even then.
 
 For real observations, see [live runbook](docs/live.md). A GitHub Actions macOS workflow collects real runner posture and uploads redacted runner artifacts (only use ephemeral runner data). It does not represent a managed corporate endpoint. External services need your own authorized credentials.
+
+## Laboratory results
+
+| Experiment | Observed result | Evidence |
+| --- | --- | --- |
+| macOS runner + SOFA | 5 checks, 1 pass, 4 policy deviations; installed 15.8.2 vs feed 15.8.3 | [Report](research/macos/run-46795800878.json) · [CI run](https://github.com/ht4/stillgrant/actions/runs/46795800878) |
+| Keycloak 26.8.2 | Departed account disabled; online sessions 1 → 0; active control preserved | [Report](research/keycloak/run-46797441269.json) · [CI run](https://github.com/ht4/stillgrant/actions/runs/46797441269) |
+| GitHub deploy keys | Retired registration present → absent; retained read-only key preserved | [Report](research/github/deploy-keys.json) |
+
+These are three independent authorized laboratory experiments, not a single cross-system employee lifecycle test. No production effectiveness, complete STRIDE compliance, or token invalidation is claimed. The macOS results are point-in-time observations on an ephemeral runner, not vulnerabilities attributed to GitHub. The GitHub experiment measures registration, not SSH authentication. The live reports are historical snapshots, not a live monitoring service.
 
 ## Scope
 
@@ -31,7 +41,7 @@ For real observations, see [live runbook](docs/live.md). A GitHub Actions macOS 
 - Offboarding: expected zero repository grants, disabled identity, zero observed online sessions, device retirement marked unknown without evidence.
 - Verification: PASS / FAIL / UNKNOWN; unknown never counts as pass. Compare fresh snapshots, not ticket status.
 
-No claims about offline tokens, deploy keys, public repository access, device wipe, hardware MFA, MDM or EDR. See [limitations and threat model](docs/design.md).
+Repository deploy-key registration is evaluated separately from human collaborator permissions. No claims about offline tokens, SSH authentication, public repository access, device wipe, hardware MFA, MDM or EDR. See [limitations and threat model](docs/design.md).
 
 ## Development
 

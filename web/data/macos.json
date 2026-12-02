@@ -1,0 +1,74 @@
+{
+  "counts": {
+    "FAIL": 4,
+    "PASS": 1,
+    "UNKNOWN": 0
+  },
+  "coverage_note": "Selected checks only; no full STRIDE or compliance assertion.",
+  "evaluated_at": "2026-12-02T02:32:22.798423+00:00",
+  "findings": [
+    {
+      "category": "endpoint",
+      "control": "O1.3",
+      "resource": "gatekeeper",
+      "status": "PASS",
+      "subject": "subject-01"
+    },
+    {
+      "category": "endpoint",
+      "control": "O1.3",
+      "resource": "sip",
+      "status": "FAIL",
+      "subject": "subject-01"
+    },
+    {
+      "category": "endpoint",
+      "control": "O1.3",
+      "resource": "filevault",
+      "status": "FAIL",
+      "subject": "subject-01"
+    },
+    {
+      "category": "endpoint",
+      "control": "O1.3",
+      "resource": "firewall",
+      "status": "FAIL",
+      "subject": "subject-01"
+    },
+    {
+      "category": "endpoint",
+      "control": "O1.3",
+      "resource": "patch",
+      "status": "FAIL",
+      "subject": "subject-01"
+    }
+  ],
+  "mode": "runner",
+  "redacted": true,
+  "runner_details": {
+    "environment": "ephemeral macOS CI runner",
+    "limitations": "Selected policy checks only; not a corporate endpoint, MDM, EDR or disk-encryption assessment.",
+    "observed": {
+      "filevault": "disabled",
+      "firewall": "disabled",
+      "gatekeeper": "enabled",
+      "patch": {
+        "installed": "15.8.2",
+        "latest": "15.8.3"
+      },
+      "sip": "disabled"
+    },
+    "sofa": {
+      "canonical_sha256": "c19e739ab7622fb94fa072e0e227fa4245270284c1d3fb82e398ae24ce79a78f",
+      "retrieved_at": "2026-12-02T02:32:22.727939+00:00",
+      "status": "retrieved",
+      "url": "https://sofafeed.macadmins.io/v1/macos_data_feed.json"
+    }
+  },
+  "schema": 1,
+  "scope": {
+    "endpoint_checks": 5,
+    "people": 0,
+    "repositories": 0
+  }
+}

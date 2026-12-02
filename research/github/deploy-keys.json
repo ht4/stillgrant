@@ -1,0 +1,39 @@
+{
+  "after": {
+    "evaluated_at": "2026-12-02T02:53:17.755370+00:00",
+    "observed": {
+      "retained": {
+        "present": true,
+        "read_only": true
+      },
+      "retired": {
+        "present": false,
+        "read_only": null
+      }
+    },
+    "status": "PASS"
+  },
+  "before": {
+    "evaluated_at": "2026-12-02T02:53:15.370250+00:00",
+    "observed": {
+      "retained": {
+        "present": true,
+        "read_only": true
+      },
+      "retired": {
+        "present": true,
+        "read_only": true
+      }
+    },
+    "status": "FAIL"
+  },
+  "environment": "private GitHub repository lab",
+  "limitations": "Controlled credentials; no SSH authentication, human collaborator permissions, or cross-system identity linkage tested.",
+  "mode": "live",
+  "redacted": true,
+  "resolved_findings": 1,
+  "retained_control_preserved": true,
+  "schema": 1,
+  "scope": "Repository deploy key registration only",
+  "source": "GitHub REST API: list deploy keys"
+}
