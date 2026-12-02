@@ -14,7 +14,7 @@ Push repository to GitHub. In Actions, select macOS posture → Run workflow. Do
 
 ## GitHub Pages
 
-From a clean committed main branch, publish only the `web/` directory using `git subtree push --prefix web origin gh-pages`. In repository Settings → Pages, select Deploy from a branch → gh-pages / root. If the branch already exists, update it via your normal reviewed deployment process. Do not deploy private evidence. For local viewing use the HTTP server command in README; opening index.html directly is not supported.
+From a clean committed main branch, publish only the `web/` directory using `git subtree push --prefix web origin gh-pages`. In repository Settings → Pages, select Deploy from a branch → gh-pages / root. If the branch already exists, update it via your normal reviewed deployment process. Do not deploy private evidence. For local viewing use the HTTP server command below; opening index.html directly is not supported.
 
 ## Disposable Keycloak identity lab (no local Docker required)
 
@@ -27,3 +27,24 @@ Keycloak 26.8.2 requires the built-in `kc-admin-api` client scope for custom Adm
 Use a new, empty private repository that you own, never the public Stillgrant repository. Create two temporary read-only deploy keys through GitHub's API; one is designated retired and the other is the retained control. Supply their immutable numeric IDs to `python -m stillgrant.deploy_keys capture OWNER/REPO RETIRED_ID RETAINED_ID --out private/keys-before.json`. The observer only uses GET requests and requires private repository metadata, administrator visibility and complete key listing. A missing token or inaccessible listing is UNKNOWN. For a least-privilege observer use a fine-grained token scoped to the lab repository with Administration (read); administrative creation and deletion require Administration (write). The authenticated owner CLI token may instead be used for the isolated lab, but is broader than necessary. Never publish it or the private keys.
 
 Remove only the retired key via the GitHub API, repeat capture to a new file, and run `python -m stillgrant.deploy_keys compare private/keys-before.json private/keys-after.json --out private/keys-report.json`. Comparison rejects missing evidence, different scopes, and any change that removes the retained control. The redacted report excludes repository names, key IDs and key material. Remove the remaining test key at the end. This checks credential registration, not successful SSH authentication, human collaborator access, or cross-system identity linkage. See [Managing deploy keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys).
+
+## Local reproduction
+
+Python 3.11 or newer; no runtime dependencies. From the repository root:
+
+```sh
+python -m stillgrant demo --out private/demo
+python -m stillgrant verify private/demo/after
+python -m stillgrant compare private/demo/before private/demo/after
+python -m http.server 8000 --bind 127.0.0.1 --directory web
+```
+
+Open http://127.0.0.1:8000 and select **Synthetic scenario** to view the bundled example. The default observation is the recorded macOS lab report. The local synthetic output is stored privately; it does not overwrite the published reports.
+
+To run the regression tests and synthetic benchmark:
+
+```sh
+python -m pip install pytest
+python -m pytest -q
+python -m stillgrant benchmark --out private/benchmark.json
+```

@@ -40,6 +40,7 @@ try:
             expect(page.locator('#rows tr')).to_have_count(total)
             expect(page.locator('#rows .status.fail')).to_have_count(failures)
             expect(page.locator('#run-mode')).not_to_have_text('Unavailable')
+            expect(page.locator('#notice')).to_have_class('notice')
             page.locator('a[href="#evidence"]').click()
             expect(page.locator('#metadata dd').first).to_be_visible()
             page.locator('.sidebar a[href="#overview"]').click()
@@ -67,6 +68,7 @@ try:
             page.route('**/data/keycloak.json', invalid)
         page.locator('#dataset').select_option('identity-after')
         expect(page.locator('#run-mode')).to_have_text('Unavailable')
+        expect(page.locator('#notice')).to_have_class('notice warning')
         assert not errors, errors
         browser.close()
 finally:
